@@ -1,0 +1,227 @@
+type User = 
+ record {
+   banned: bool;
+   blockedMaterials: bool;
+   blockedTests: bool;
+   id: text;
+   password: text;
+   phone: opt text;
+   role: text;
+   username: text;
+ };
+type Topic = 
+ record {
+   subtopics: vec text;
+   title: text;
+ };
+type TestResult = 
+ record {
+   date: text;
+   details: vec ResultDetail;
+   id: text;
+   score: float64;
+   testId: text;
+   total: float64;
+   userId: text;
+ };
+type Test = 
+ record {
+   branchId: text;
+   duration: nat;
+   id: text;
+   marksPerQ: float64;
+   negMarks: float64;
+   networkMode: text;
+   partialMarking: bool;
+   questions: vec Question;
+   semesterId: text;
+   shuffle: bool;
+   subjectId: text;
+   title: text;
+ };
+type Syllabus = 
+ record {
+   chapters: vec Chapter;
+   id: text;
+   subjectId: text;
+ };
+type Subject = 
+ record {
+   branchId: text;
+   id: text;
+   name: text;
+   semesterId: text;
+ };
+type SimpleResult = 
+ record {
+   msg: text;
+   ok: bool;
+ };
+type Semester = 
+ record {
+   id: text;
+   name: text;
+ };
+type ResultDetail = 
+ record {
+   answeredIdxs: text;
+   answeredLabel: opt text;
+   correctIdxs: text;
+   correctLabel: opt text;
+   options: text;
+   qText: text;
+   sc: float64;
+   solutionImageData: opt text;
+   solutionText: opt text;
+ };
+type QuestionOption = 
+ record {
+   imageData: opt text;
+   "text": text;
+ };
+type Question = 
+ record {
+   correct: text;
+   imageData: opt text;
+   multiCorrect: bool;
+   options: vec QuestionOption;
+   solutionImageData: opt text;
+   solutionText: opt text;
+   "text": text;
+ };
+type PendingTeacher = 
+ record {
+   id: text;
+   password: text;
+   phone: opt text;
+   requestedAt: text;
+   username: text;
+ };
+type Material = 
+ record {
+   allowDownload: bool;
+   blobId: text;
+   branchId: text;
+   category: text;
+   fileName: text;
+   fileType: text;
+   id: text;
+   semesterId: text;
+   subjectId: text;
+   title: text;
+ };
+type FileMeta = 
+ record {
+   fileId: text;
+   fileName: text;
+   fileType: text;
+   totalBytes: nat;
+   totalChunks: nat;
+ };
+type College = 
+ record {
+   id: text;
+   name: text;
+ };
+type Chapter = 
+ record {
+   title: text;
+   topics: vec Topic;
+ };
+type Branch = 
+ record {
+   collegeId: text;
+   id: text;
+   name: text;
+ };
+type AuthResult = 
+ record {
+   msg: text;
+   ok: bool;
+   user: opt User;
+ };
+service : {
+  addBranch: (name: text, collegeId: text) -> (Branch);
+  addCollege: (name: text) -> (College);
+  addMaterial: (title: text, fileName: text, fileType: text, category: 
+   text, branchId: text, semesterId: text, subjectId: text, allowDownload:
+   bool, blobId: text) -> (Material);
+  addResult: (userId: text, testId: text, score: float64, total: float64,
+   date: text, details: vec ResultDetail) -> (TestResult);
+  addSemester: (name: text) -> (Semester);
+  addSubject: (name: text, branchId: text, semesterId: text) -> (Subject);
+  addTest: (title: text, branchId: text, semesterId: text, subjectId: 
+   text, duration: nat, negMarks: float64, marksPerQ: float64,
+   partialMarking: bool, shuffle: bool, networkMode: text, questions:
+   vec Question) -> (Test);
+  adminSetPassword: (userId: text, nw: text) -> (SimpleResult);
+  approveTeacher: (id: text) -> (SimpleResult);
+  blockAdmin: (id: text) -> (bool);
+  blockStudent: (id: text) -> (bool);
+  blockTeacher: (id: text) -> (bool);
+  changePassword: (userId: text, cur: text, nw: text) -> (SimpleResult);
+  deleteBranch: (id: text) -> (bool);
+  deleteCollege: (id: text) -> (bool);
+  deleteFile: (fileId: text) -> (bool);
+  deleteMaterial: (id: text) -> (bool);
+  deleteSemester: (id: text) -> (bool);
+  deleteStudent: (id: text) -> (bool);
+  deleteSubject: (id: text) -> (bool);
+  deleteTeacher: (id: text) -> (bool);
+  deleteTest: (id: text) -> (bool);
+  finalizeFile: (fileId: text, fileName: text, fileType: text, totalChunks:
+   nat, totalBytes: nat) -> (FileMeta);
+  getAllResults: () -> (vec TestResult) query;
+  getBranches: () -> (vec Branch) query;
+  getBranchesByCollege: (collegeId: text) -> (vec Branch) query;
+  getColleges: () -> (vec College) query;
+  getFileChunk: (fileId: text, chunkIndex: nat) -> (opt blob) query;
+  getFileMeta: (fileId: text) -> (opt FileMeta) query;
+  getFileMetadata: (fileId: text) -> (opt FileMeta) query;
+  getMaterialsByFilter: (branchId: text, semesterId: text, subjectId:
+   text) -> (vec Material) query;
+  getMaterialsBySubjectAndCat: (subjectId: text, category: text) ->
+   (vec Material) query;
+  getPendingTeachers: () -> (vec PendingTeacher) query;
+  getResults: () -> (vec TestResult) query;
+  getResultsByTest: (testId: text) -> (vec TestResult) query;
+  getResultsByUser: (userId: text) -> (vec TestResult) query;
+  getResultsByUserAndTest: (userId: text, testId: text) ->
+   (vec TestResult) query;
+  getSemesters: () -> (vec Semester) query;
+  getStudents: () -> (vec User) query;
+  getSubjects: () -> (vec Subject) query;
+  getSubjectsByFilter: (branchId: text, semesterId: text) ->
+   (vec Subject) query;
+  getSyllabus: (subjectId: text) -> (opt Syllabus) query;
+  getTeachers: () -> (vec User) query;
+  getTest: (id: text) -> (opt Test) query;
+  getTests: () -> (vec Test) query;
+  getTestsBySubject: (subjectId: text) -> (vec Test) query;
+  getUser: (id: text) -> (opt User) query;
+  login: (username: text, password: text) -> (opt User) query;
+  register: (username: text, password: text, phone: opt text) -> (AuthResult);
+  registerTeacher: (username: text, password: text, phone: opt text) ->
+   (AuthResult);
+  rejectTeacher: (id: text) -> (SimpleResult);
+  saveSyllabus: (subjectId: text, chapters: vec Chapter) -> (Syllabus);
+  saveTestResult: (userId: text, testId: text, score: float64, total:
+   float64, date: text, details: vec ResultDetail) -> (TestResult);
+  setSyllabus: (subjectId: text, chapters: vec Chapter) -> (Syllabus);
+  superAdminSetPassword: (userId: text, newPassword: text, role: text) ->
+   (SimpleResult);
+  toggleMaterialDownload: (id: text) -> (bool);
+  unblockAdmin: (id: text) -> (bool);
+  unblockStudent: (id: text) -> (bool);
+  unblockTeacher: (id: text) -> (bool);
+  updateBranch: (id: text, name: text) -> (bool);
+  updateCollege: (id: text, name: text) -> (bool);
+  updateSemester: (id: text, name: text) -> (bool);
+  updateTest: (id: text, title: text, branchId: text, semesterId: text,
+   subjectId: text, duration: nat, negMarks: float64, marksPerQ: float64,
+   partialMarking: bool, shuffle: bool, networkMode: text, questions:
+   vec Question) -> (bool);
+  updateUserFlags: (id: text, banned: bool, blockedMaterials: bool,
+   blockedTests: bool) -> (bool);
+  uploadFileChunk: (fileId: text, chunkIndex: nat, data: blob) -> (bool);
+}

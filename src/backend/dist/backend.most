@@ -1,0 +1,171 @@
+// Version: 1.0.0
+type Branch__778560928 = {collegeId : Text; id : Text; name : Text};
+type Chapter__861367779 = {title : Text; topics : [Topic__684784558]};
+type College__225051393 = {id : Text; name : Text};
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type FileChunk__387537985 = {chunkIndex : Nat; data : Blob; fileId : Text};
+type FileMeta__583253378 =
+  {
+    fileId : Text;
+    fileName : Text;
+    fileType : Text;
+    totalBytes : Nat;
+    totalChunks : Nat
+  };
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Material__212842767 =
+  {
+    allowDownload : Bool;
+    blobId : Text;
+    branchId : Text;
+    category : Text;
+    fileName : Text;
+    fileType : Text;
+    id : Text;
+    semesterId : Text;
+    subjectId : Text;
+    title : Text
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type PendingTeacher__976161254 =
+  {
+    id : Text;
+    password : Text;
+    phone : ?Text;
+    requestedAt : Text;
+    username : Text
+  };
+type QuestionOption__335855842 = {imageData : ?Text; text : Text};
+type Question__879138514 =
+  {
+    correct : Text;
+    imageData : ?Text;
+    multiCorrect : Bool;
+    options : [QuestionOption__335855842];
+    solutionImageData : ?Text;
+    solutionText : ?Text;
+    text : Text
+  };
+type ResultDetail__114010951 =
+  {
+    answeredIdxs : Text;
+    answeredLabel : ?Text;
+    correctIdxs : Text;
+    correctLabel : ?Text;
+    options : Text;
+    qText : Text;
+    sc : Float;
+    solutionImageData : ?Text;
+    solutionText : ?Text
+  };
+type Semester__1044159754 = {id : Text; name : Text};
+type Subject__697234594 =
+  {branchId : Text; id : Text; name : Text; semesterId : Text};
+type Syllabus__737669810 =
+  {chapters : [Chapter__861367779]; id : Text; subjectId : Text};
+type TestResult__681331049 =
+  {
+    date : Text;
+    details : [ResultDetail__114010951];
+    id : Text;
+    score : Float;
+    testId : Text;
+    total : Float;
+    userId : Text
+  };
+type Test__1037732605 =
+  {
+    branchId : Text;
+    duration : Nat;
+    id : Text;
+    marksPerQ : Float;
+    negMarks : Float;
+    networkMode : Text;
+    partialMarking : Bool;
+    questions : [Question__879138514];
+    semesterId : Text;
+    shuffle : Bool;
+    subjectId : Text;
+    title : Text
+  };
+type Topic__684784558 = {subtopics : [Text]; title : Text};
+type User__831686142 =
+  {
+    banned : Bool;
+    blockedMaterials : Bool;
+    blockedTests : Bool;
+    id : Text;
+    password : Text;
+    phone : ?Text;
+    role : Text;
+    username : Text
+  };
+actor {
+  stable var branches :
+    {
+      var root : Node__46230540<Text, Branch__778560928>;
+      var size : Nat__490723111
+    };
+  stable var colleges :
+    {
+      var root : Node__46230540<Text, College__225051393>;
+      var size : Nat__490723111
+    };
+  stable var fileChunks :
+    {
+      var root : Node__46230540<Text, FileChunk__387537985>;
+      var size : Nat__490723111
+    };
+  stable var fileMeta :
+    {
+      var root : Node__46230540<Text, FileMeta__583253378>;
+      var size : Nat__490723111
+    };
+  stable var mats :
+    {
+      var root : Node__46230540<Text, Material__212842767>;
+      var size : Nat__490723111
+    };
+  stable var nid : Nat;
+  stable var pending :
+    {
+      var root : Node__46230540<Text, PendingTeacher__976161254>;
+      var size : Nat__490723111
+    };
+  stable var res :
+    {
+      var root : Node__46230540<Text, TestResult__681331049>;
+      var size : Nat__490723111
+    };
+  stable var sems :
+    {
+      var root : Node__46230540<Text, Semester__1044159754>;
+      var size : Nat__490723111
+    };
+  stable var subjs :
+    {
+      var root : Node__46230540<Text, Subject__697234594>;
+      var size : Nat__490723111
+    };
+  stable var sylls :
+    {
+      var root : Node__46230540<Text, Syllabus__737669810>;
+      var size : Nat__490723111
+    };
+  stable var tests :
+    {
+      var root : Node__46230540<Text, Test__1037732605>;
+      var size : Nat__490723111
+    };
+  stable var users :
+    {
+      var root : Node__46230540<Text, User__831686142>;
+      var size : Nat__490723111
+    }
+};
